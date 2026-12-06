@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg,#19051e,#5c123c,#bd356b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    color: white;
+}
+
+.card {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid #ffc0dc;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    box-shadow: 0 0 35px #ff70b5;
+    animation: appear 2s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:scale(.5);}
+    to {opacity:1; transform:scale(1);}
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    50% {transform:scale(1.3);}
+}
+
+h1 {
+    color: #ffb5d5;
+    font-size: 35px;
+    margin: 15px 0;
+    text-shadow: 0 0 15px #ff5fa9;
+}
+
+.names {
+    font-size: 27px;
+    color: #ffe2ef;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #fff0f6;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff8cbd;
+    color: #4a1030;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#surprise {
+    display: none;
+    margin-top: 22px;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #ffe3ef;
+}
+
+.floating {
+    position: absolute;
+    bottom: -50px;
+    font-size: 23px;
+    animation: floatUp 8s linear infinite;
+    opacity: .8;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Happy Anniversary</h1>
+
+    <div class="names">
+        Habib Mughal<br>
+        <span style="color:#ff9acb;">&</span><br>
+        Aisha Mughal
+    </div>
+
+    <div class="message">
+        Two beautiful hearts,<br>
+        One wonderful journey! 💕
+        <br><br>
+        May your life always be filled
+        with love, happiness and endless
+        beautiful memories.
+    </div>
+
+    <button onclick="showSurprise()">
+        Open Your Surprise 💝
+    </button>
+
+    <div id="surprise">
+        🌹 Happy Anniversary 🌹
+        <br>
+        May every new day bring
+        more happiness into your lives.
+        <br>
+        ❤️ Best Wishes ❤️
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["❤️","💕","💖","🌹","✨"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration =
+        (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),10000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
